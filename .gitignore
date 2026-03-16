@@ -1,0 +1,31 @@
+# Aether Protocol
+
+## Documentation (do not commit)
+PR.md
+resources.md
+implementation.md
+README.md
+
+## Dependencies
+node_modules/
+
+## IDE
+.vscode/
+.idea/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Build outputs
+dist/
+build/
+
+## Logs
+*.log
+npm-debug.log*
+
+## Environment
+.env
+.env.local
+.env.*.local
