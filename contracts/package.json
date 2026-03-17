@@ -1,6 +1,9 @@
 {
   "type": "module",
   "dependencies": {
+    "@scure/bip32": "^2.0.1",
+    "@scure/bip39": "^2.0.1",
+    "@stacks/network": "^6.17.0",
     "x402-stacks": "^2.0.1"
   },
   "name": "aether_protocol",
@@ -13,7 +16,7 @@
   "devDependencies": {
     "@hirosystems/clarinet-sdk": "^3.8.1",
     "@stacks/clarinet-sdk": "^3.15.0",
-    "@stacks/transactions": "^7.3.1",
+    "@stacks/transactions": "^6.17.0",
     "vitest": "^4.1.0"
   },
   "scripts": {

@@ -8,16 +8,9 @@ plan:
   - id: 0
     transactions:
     - transaction-type: contract-publish
-      contract-name: sbtc-token
-      expected-sender: ST2EVSFTY19K398SQB0GSNHNJFHQXJ4RFWFGMF5TR
-      cost: 16470
-      path: contracts/sbtc-token.clar
-      anchor-block-only: true
-      clarity-version: 1
-    - transaction-type: contract-publish
       contract-name: aether-session-registry
       expected-sender: ST2EVSFTY19K398SQB0GSNHNJFHQXJ4RFWFGMF5TR
-      cost: 49810
+      cost: 49980
       path: contracts/aether-session-registry.clar
       anchor-block-only: true
       clarity-version: 1

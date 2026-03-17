@@ -2,8 +2,6 @@
 ;; Non-custodial on-chain record of active agentic permissions with escrow management
 ;; Enables AI agents to pay for digital resources using sBTC
 
-(use-trait sip010 .sbtc-token.sip010)
-
 (define-constant CONTRACT_OWNER tx-sender)
 
 (define-constant ERR_NOT_AUTHORIZED (err u1001))
@@ -14,9 +12,8 @@
 (define-constant ERR_SESSION_STILL_ACTIVE (err u1006))
 (define-constant ERR_INVALID_AMOUNT (err u1007))
 
-;; sBTC Token Contract - Local Mock for Development
-;; Use .sbtc-token for local development
-;; Use 'ST1F7QA2MDF17S807EPA36TSS8AMEFY4KA9TVGWXT.sbtc-token for Testnet
+;; sBTC Token Contract - Testnet
+;; Using: ST1F7QA2MDF17S807EPA36TSS8AMEFY4KA9TVGWXT.sbtc-token
 
 (define-map sessions
   uint
@@ -57,7 +54,7 @@
     (asserts! (> allowance u0) ERR_INVALID_AMOUNT)
     (asserts! (> duration u0) ERR_INVALID_AMOUNT)
 
-    (try! (contract-call? .sbtc-token transfer allowance tx-sender (as-contract tx-sender) none))
+    (try! (contract-call? 'ST1F7QA2MDF17S807EPA36TSS8AMEFY4KA9TVGWXT.sbtc-token transfer allowance tx-sender (as-contract tx-sender) none))
 
     (map-set sessions session-id {
       principal: tx-sender,
@@ -93,7 +90,7 @@
     (asserts! (> amount u0) ERR_INVALID_AMOUNT)
     (asserts! (<= amount remaining) ERR_ALLOWANCE_EXCEEDED)
 
-    (as-contract (try! (contract-call? .sbtc-token transfer amount tx-sender recipient none)))
+    (as-contract (try! (contract-call? 'ST1F7QA2MDF17S807EPA36TSS8AMEFY4KA9TVGWXT.sbtc-token transfer amount tx-sender recipient none)))
 
     (map-set sessions session-id (merge session { spent: (+ (get spent session) amount) }))
     (var-set contract-balance (- (var-get contract-balance) amount))
@@ -119,7 +116,7 @@
     (asserts! (>= burn-block-height (get expiry-block session)) ERR_SESSION_STILL_ACTIVE)
     (asserts! (> remaining u0) ERR_INSUFFICIENT_ALLOWANCE)
 
-    (as-contract (try! (contract-call? .sbtc-token transfer remaining tx-sender (get principal session) none)))
+    (as-contract (try! (contract-call? 'ST1F7QA2MDF17S807EPA36TSS8AMEFY4KA9TVGWXT.sbtc-token transfer remaining tx-sender (get principal session) none)))
 
     (map-set sessions session-id (merge session { is-active: false }))
     (var-set contract-balance (- (var-get contract-balance) remaining))
