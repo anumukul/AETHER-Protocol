@@ -8,9 +8,9 @@ plan:
   - id: 0
     transactions:
     - transaction-type: contract-publish
-      contract-name: aether-session-registry
-      expected-sender: ST2EVSFTY19K398SQB0GSNHNJFHQXJ4RFWFGMF5TR
-      cost: 49980
+      contract-name: aether-v2
+      expected-sender: ST2NE21XR0ZN52SQ4BATMNCF12TD8YZWG6RVCD3FE
+      cost: 126220
       path: contracts/aether-session-registry.clar
       anchor-block-only: true
       clarity-version: 1

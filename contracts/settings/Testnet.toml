@@ -5,4 +5,4 @@ deployment_fee_rate = 10
 
 [accounts.deployer]
 mnemonic = "toy diesel awesome finish book over legend extra lumber buzz mammal daring notable debris brick crouch story later laugh toast become universe educate cover"
-derivation = "m/44'/5757'/0'/0/0"
+derivation = "m/44'/5757'/0'/0/1"
